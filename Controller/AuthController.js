@@ -1,5 +1,5 @@
 const user = require("./../Models/userModel");
-const catchAysnc=require("./../utils/catchAysnc")
+const catchAsync=require("./../utils/catchAysnc")
 const jwt = require("jsonwebtoken");
 
 exports.loginHandler = catchAsync(async (req, res, next) => {

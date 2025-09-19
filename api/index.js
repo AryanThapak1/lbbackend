@@ -3,16 +3,16 @@ const mongoose = require("mongoose");
 const dotenv = require("dotenv");
 const cors = require("cors");
 
-dotenv.config({ path: "./config.env" });
+dotenv.config();
 
 const app = express();
 app.use(express.json());
 app.use(cors());
 const DB = mongoose
   .connect(
-    process.env.DATABASE.replace("<password>", process.env.DATABASE_PASSWORD)
+    process.env.DATABASE_URL.replace("<Password>", process.env.DATABASE_PASSWORD)
   ).then(()=>console.log("db connected...."))
-  .catch(() => console.log("Connection Failed"));
+  .catch((err) => console.log(err));
 
 const userRouter = require("./../routes/userRoutes");
 const bookRouter = require("./../routes/BookRoutes");
